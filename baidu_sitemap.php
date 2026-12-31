@@ -116,7 +116,7 @@ function baidu_sitemap_optionpage()
 		echo '<h2>Baidu Sitemap Generator</h2>';
 
 		/** Introduction **/ 
-		echo '<p>'. _e('This pulgin generates a Baidu XML-Sitemap for WordPress Blog. Also Build a real Static Sitemap-Page for all Search Engine.','baidu_sitemap') .'</p>';
+		echo '<p>'. __('This pulgin generates a Baidu XML-Sitemap for WordPress Blog. Also Build a real Static Sitemap-Page for all Search Engine.','baidu_sitemap') .'</p>';
 
 		
 		/** show the option Form **/ 
@@ -171,6 +171,7 @@ function build_baidu_sitemap() {
     $xml_contents_page = '';
     $xml_contents_cat = '';
     $xml_contents_tag = '';
+    $xml_contents = '';
 
     ## $lc_contents , $lc_limit = '1000'
 	$sql_mini = "select ID,post_modified,post_date,post_type FROM $wpdb->posts
@@ -276,7 +277,7 @@ function build_baidu_sitemap() {
 	if(function_exists('wp_clear_scheduled_hook')) { wp_clear_scheduled_hook('do_baidu_sitemap_by_post'); }
     //baidu_sitemap_is_auto_daily(); 
 }
-function build_baidu_sitemap_xml($xml_contents){
+function build_baidu_sitemap_xml(string $xml_contents){
 	$lc_blog_url = home_url();
 	$blogtime = current_time('timestamp', '1');
 	$lc_blog_time = date("Y-m-d\TH:i:s+00:00",$blogtime);

@@ -30,7 +30,7 @@ Related Links:
 
 v2.0.4 2026-12-31
 1. 重构HTML站点地图样式并支持按年月归档筛选
-
+2. fix: 修复站点地图生成与翻译输出问题
 
 v2.0.3 2026-5-26
 1. baidu_sitemao.php 第220行 一个过时的语法 ，get_all_category_ids() 修改为 get_terms()
