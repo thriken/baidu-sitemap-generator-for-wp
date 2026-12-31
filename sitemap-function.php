@@ -3,7 +3,7 @@
 $lc_author = 'elec.top';
 $lc_authorurl = 'http://blog.elec.top';
 $lc_plugin = 'Baidu Sitemap Generator';
-$lc_pluginversion = '2.0.1';
+$lc_pluginversion = '2.0.4';
 $lc_pluginurl = 'http://liucheng.name/2113/';
 
 /**  End **/

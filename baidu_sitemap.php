@@ -1,11 +1,11 @@
 <?php
 /*
 Plugin Name:Baidu Sitemap Generator
-Plugin URI: http://liucheng.name/2113/
+Plugin URI: https://blog.elec.top/baidu-sitemap-generator.html
 Description: This pulgin generates a Baidu XML-Sitemap for WordPress Blog. Also Build a real Static Sitemap-Page for all Search Engine. | 生成百度 Sitemap XML 文件。就相当于网站被百度--全球最大的中文搜索引擎订阅，进而为您的网站带来潜在的流量。同时生成一个静态的站点地图页面，对所有的搜索引擎都有利。现在支持php7.4-php8.0
-Author: ELEC.TOP
-Version: 2.0.3
-Fix Author URI: https://blog.elec.top
+Author: thriken
+Version: 2.0.4
+Author URI: https://blog.elec.top
 */
 
 
@@ -314,17 +314,33 @@ function build_baidu_sitemap_html(){
 	$html_category_contents = '';
 	$html_page_contents = '';
 	$html_tag_contents = '';
-	$sql_html = "select ID FROM $wpdb->posts
+	$sql_html = "select ID, post_date FROM $wpdb->posts
 	        WHERE post_password = ''
 			AND post_type='post'
 			AND post_status = 'publish'
-			ORDER BY post_modified DESC
+			ORDER BY post_date DESC
 			LIMIT 0,1000
 	       ";
 	$recentposts_html = $wpdb->get_results($sql_html);
 	if($recentposts_html){
+		$archive_groups = array();
 		foreach ($recentposts_html as $post){
-			$html_contents .= '<li><a href="'.get_permalink($post->ID).'" title="'.get_the_title($post->ID).'" target="_blank">'.get_the_title($post->ID).'</a></li>';
+			$date  = substr($post->post_date, 0, 10);
+			$year  = substr($date, 0, 4);
+			$month = substr($date, 5, 2);
+			$day   = substr($date, 8, 2);
+			$title = get_the_title($post->ID);
+			$archive_groups[$year][$month][] = '<li class="archive-post"><time datetime="'.$date.'">'.$month.'-'.$day.'</time>'
+				. '<a href="'.get_permalink($post->ID).'" title="'.$title.'" target="_blank">'.$title.'</a></li>';
+		}
+		foreach ($archive_groups as $year => $months){
+			$year_count = 0;
+			foreach ($months as $items){ $year_count += count($items); }
+			$html_contents .= '<li class="archive-year"><h3>'.$year.'<span>'.$year_count.' 篇</span></h3><ul class="archive-months">';
+			foreach ($months as $month => $items){
+				$html_contents .= '<li class="archive-month"><h4>'.intval($month).' 月</h4><ul class="archive-posts">'.implode('', $items).'</ul></li>';
+			}
+			$html_contents .= '</ul></li>';
 		}
 	}
 	

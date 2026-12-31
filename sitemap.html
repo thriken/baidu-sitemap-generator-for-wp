@@ -1,48 +1,160 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head profile="http://gmpg.org/xfn/11">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%blog_title% - %blog_name%</title>
-
-<meta name="keywords" content="%blog_keywords%" />
-<meta name="generator" content="%lc_generator%" />
-<meta name="author" content="%lc_author%" />
-<meta name="copyright" content="%lc_copyright%" />
-<style type="text/css">
-	body {font-family: Verdana;FONT-SIZE: 12px;MARGIN: 0;color: #000000;background: #ffffff;}
-	img {border:0;}
-	li {margin-top: 8px;}
-	.page {padding: 4px; border-top: 1px #EEEEEE solid}
-	.author {background-color:#EEEEFF; padding: 6px; border-top: 1px #ddddee solid}
-	#nav, #content, #footer {padding: 8px; border: 1px solid #EEEEEE; clear: both; width: 95%; margin: auto; margin-top: 10px;}
+<meta name="keywords" content="%blog_keywords%">
+<meta name="generator" content="%lc_generator%">
+<meta name="author" content="%lc_author%">
+<meta name="copyright" content="%lc_copyright%">
+<style>
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --soft: #f9fafb;
+  --link: #2563eb;
+  --link-hover: #1d4ed8;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: var(--link); text-decoration: none; transition: color .15s ease; }
+a:hover { color: var(--link-hover); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 36px 20px 56px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 30px; margin-bottom: 18px; }
+.crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.crumb strong { color: var(--ink); font-weight: 600; }
+.hero h1 { margin: 0; font-size: 1.65rem; line-height: 1.35; letter-spacing: -.01em; }
+.hero-desc { margin: 8px 0 0; color: var(--muted); font-size: .88rem; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.card-head h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.count { font-size: .82rem; color: var(--muted); }
+.search-box { display: flex; align-items: center; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); max-width: 260px; width: 100%; }
+.search-box:focus-within { border-color: var(--link); box-shadow: 0 0 0 3px rgba(37, 99, 235, .1); }
+.search-box input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: .86rem; color: var(--ink); }
+.posts, .archive-months, .archive-posts, .groups ul, .groups { list-style: none; margin: 0; padding: 0; }
+.archive-year { margin-bottom: 26px; }
+.archive-year:last-child { margin-bottom: 0; }
+.archive-year > h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; }
+.archive-year > h3 span { font-size: .8rem; font-weight: 400; color: var(--muted); }
+.archive-month { margin-bottom: 14px; }
+.archive-month:last-child { margin-bottom: 0; }
+.archive-month > h4 { margin: 0 0 6px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+.archive-posts { border-top: 1px solid var(--line); }
+.archive-post { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 7px 10px; border-bottom: 1px solid var(--line); border-radius: 6px; }
+.archive-post:hover { background: var(--soft); }
+.archive-post time { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.archive-post a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .92rem; }
+.archive-post[hidden], .archive-month[hidden], .archive-year[hidden] { display: none; }
+.empty { display: none; color: var(--muted); font-size: .9rem; padding: 14px 0; }
+.groups > li.categories, .groups > li.pagenav { margin-bottom: 20px; }
+.groups > li.categories:last-child, .groups > li.pagenav:last-child { margin-bottom: 0; }
+.groups > li > ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 16px; margin-top: 8px; }
+.groups > li > ul > li { padding: 3px 0; }
+.groups ul ul { margin: 4px 0 4px 14px; padding-left: 12px; border-left: 1px solid var(--line); }
+.groups h3 { margin: 18px 0 8px; font-size: .95rem; font-weight: 600; color: var(--muted); }
+.groups > a { display: inline-block; margin: 2px 5px 2px 0; padding: 2px 9px; border: 1px solid var(--line); border-radius: 6px; font-size: .82rem; background: var(--soft); }
+.groups > a:hover { border-color: var(--link); background: #eff6ff; }
+.footer { text-align: center; color: var(--muted); font-size: .82rem; background: transparent; }
+.meta-links { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; margin-bottom: 8px; }
+.meta-links a { font-size: .88rem; }
+.updated { margin-bottom: 4px; }
+.credit a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.credit a:hover { color: var(--link); }
+@media (max-width: 640px) {
+  .wrap { padding: 16px 12px 36px; }
+  .card { padding: 18px 16px; }
+  .hero h1 { font-size: 1.35rem; }
+  .search-box { max-width: none; }
+  .archive-post { grid-template-columns: 48px minmax(0, 1fr); gap: 6px; }
+}
 </style>
 </head>
-<body vlink="#333333" link="#333333">
-<h2 style="text-align: center; margin-top: 20px">%blog_name%'s SiteMap </h2>
-<center></center>
-<div id="nav"><a href="%blog_home%"><strong>%blog_name%</strong></a>  &raquo; <a href="%sitemap_url%">%blog_title%</a></div>
-<div id="content">
-<h3>%RecentPost%</h3>
-<ul>
-%contents%
-</ul>
-</div>
+<body>
+<div class="wrap">
 
-<div id="content">
+  <header class="card hero">
+    <div class="crumb">
+      <a href="%blog_home%"><strong>%blog_name%</strong></a>
+      <span>/</span>
+      <a href="%sitemap_url%">%blog_title%</a>
+    </div>
+    <h1>%blog_name% · %blog_title%</h1>
+    <p class="hero-desc">按年、月、日浏览全部文章；最近更新 %updated_time%</p>
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>%RecentPost%</h2>
+      <div class="search-box">
+        <input id="sitemap-search" type="search" placeholder="筛选文章标题…" autocomplete="off" aria-label="筛选文章标题">
+      </div>
+    </div>
+    <p class="count" id="post-count"></p>
+    <ul class="posts" id="posts-list">
+%contents%
+    </ul>
+    <p class="empty" id="posts-empty">没有匹配的文章。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>分类 · 页面 · 标签</h2></div>
+    <div class="groups">
 %Lc_category_contents%
 %Lc_page_contents%
 %Lc_tag_contents%
-</div>
+    </div>
+  </section>
 
-<div id="footer">%footnote%: <strong><a href="%blog_home%">%blog_name%</a></strong></div><br />
-<center>
-<div style="text-algin: center; font-size: 11px"><strong><a href="%blog_home%/sitemap_baidu.xml" target="_blank">Baidu-SiteMap</a></strong> &nbsp;
-Latest Update: %updated_time%<br /><br /></div>
-</center>
-<center>
-<div style="text-algin: center; font-size: 11px">Powered by <strong><a href="http://liucheng.name/883/" target="_blank">Baidu SiteMap Generator</a></strong> &nbsp;
-&copy; 2008-2014 <a href="http://liucheng.name/" target="_blank" title="柳城">柳城</a><br /><br /></div>
-</center>
+  <footer class="card footer">
+    <div class="meta-links">
+      <a href="%blog_home%">%footnote%</a>
+      <a href="%blog_home%/sitemap_baidu.xml" target="_blank" rel="noopener noreferrer">Baidu-SiteMap</a>
+    </div>
+    <div class="updated">最近更新：%updated_time%</div>
+    <div class="credit">Powered by <a href="http://liucheng.name/883/" target="_blank" rel="noopener noreferrer">Baidu SiteMap Generator</a> &middot; &copy; 2008-2014 <a href="http://liucheng.name/" target="_blank" rel="noopener noreferrer" title="柳城">柳城</a> &middot;Update &amp; Template By <a href="https://github.com/thriken/newcafe-wp-theme" target="_blank" rel="noopener noreferrer">Thriken@github</a></div>
+  </footer>
+
+</div>
+<script>
+(function () {
+  var input = document.getElementById('sitemap-search');
+  var list = document.getElementById('posts-list');
+  var count = document.getElementById('post-count');
+  var empty = document.getElementById('posts-empty');
+  if (!input || !list) return;
+  var posts = Array.prototype.slice.call(list.querySelectorAll('.archive-post'));
+  var months = Array.prototype.slice.call(list.querySelectorAll('.archive-month'));
+  var years = Array.prototype.slice.call(list.querySelectorAll('.archive-year'));
+  function filter() {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    posts.forEach(function (li) {
+      var hit = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+      li.hidden = !hit;
+      if (hit) shown++;
+    });
+    months.forEach(function (m) {
+      m.hidden = !m.querySelector('.archive-post:not([hidden])');
+    });
+    years.forEach(function (y) {
+      y.hidden = !y.querySelector('.archive-post:not([hidden])');
+    });
+    if (count) count.textContent = '共 ' + posts.length + ' 篇' + (q ? '，匹配 ' + shown + ' 篇' : '');
+    if (empty) empty.style.display = shown ? 'none' : 'block';
+  }
+  count.textContent = '共 ' + posts.length + ' 篇';
+  input.addEventListener('input', filter);
+})();
+</script>
 </body>
 </html>

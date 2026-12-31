@@ -28,6 +28,10 @@ Related Links:
 * <a href="http://liucheng.name/2113/">原作者链接</a>
 * <a href="http://zhanzhang.baidu.com/">百度站长平台</a>
 
+v2.0.4 2026-12-31
+1. 重构HTML站点地图样式并支持按年月归档筛选
+
+
 v2.0.3 2026-5-26
 1. baidu_sitemao.php 第220行 一个过时的语法 ，get_all_category_ids() 修改为 get_terms()
 
